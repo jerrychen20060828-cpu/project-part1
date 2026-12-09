@@ -1,0 +1,10 @@
+test_complete_pipeline_matches_expected_csv (test_pipeline.PipelineTests.test_complete_pipeline_matches_expected_csv) ... ok
+test_extract_sample_fields_and_records (test_pipeline.PipelineTests.test_extract_sample_fields_and_records) ... ok
+test_invalid_records_are_skipped_and_zero_is_kept (test_pipeline.PipelineTests.test_invalid_records_are_skipped_and_zero_is_kept) ... ok
+test_load_writes_header_and_sorted_rows (test_pipeline.PipelineTests.test_load_writes_header_and_sorted_rows) ... ok
+test_transform_groups_by_year_and_month (test_pipeline.PipelineTests.test_transform_groups_by_year_and_month) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
