@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="495" viewBox="0 0 640 495" role="img" aria-labelledby="title">
+<title id="title">Bike rental ETL container and persistent output</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#215a64"/></marker></defs>
+<rect width="640" height="495" fill="#fff"/>
+<rect x="20" y="15" width="600" height="350" rx="12" fill="#f0f8f8" stroke="#357582" stroke-dasharray="7 4"/>
+<g font-family="Arial,sans-serif" fill="#16353a" font-size="16">
+<text x="42" y="47" font-weight="bold">Docker container · /app</text>
+<text x="56" y="82">Input: data/day_sample.csv (included in image)</text>
+<text x="56" y="157">Extract · Read date and daily count</text>
+<text x="56" y="235">Transform · Validate and sum by year-month</text>
+<text x="56" y="314">Load · Write sorted rows to /app/output/</text>
+<rect x="20" y="417" width="600" height="58" rx="8" fill="#fff4db" stroke="#ae8448"/>
+<text x="42" y="452">Host disk · output/monthly_rentals.csv</text>
+<g fill="none" stroke="#215a64" stroke-width="2" marker-end="url(#arrow)">
+<path d="M72 91v42"/><path d="M72 169v43"/><path d="M72 247v43"/><path d="M72 325v87"/></g>
+<g font-size="14" fill="#34616c">
+<text x="85" y="119">CSV rows</text><text x="85" y="196">List of date/count records</text><text x="85" y="275">Dictionary of monthly totals</text><text x="85" y="391">CSV file via bind mount</text></g></g></svg>
