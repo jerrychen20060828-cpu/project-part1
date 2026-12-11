@@ -35,5 +35,3 @@ docker run --rm bike-etl python -m unittest discover -s tests -v
 ## Credits
 
 Data: Hadi Fanaee-T (2013), *Bike Sharing*, UCI Machine Learning Repository. The sample retains two columns from five consecutive records (IDs 30–34) of `day.csv`. Source: https://doi.org/10.24432/C5W894. Data license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Code and tests were drafted with OpenAI ChatGPT for DS 2022 Project 1. The code uses the Python standard library and the Docker workflow from DS 2022 Lab 09. See LICENSE for the code license.
