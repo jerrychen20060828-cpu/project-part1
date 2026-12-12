@@ -6,24 +6,24 @@ This pipeline turns five daily Capital Bikeshare rental counts into a CSV with o
 
 ## Run with Docker
 
-From the project directory, build the image once:
+From the project directory, build the image. Docker downloads Python 3.11 and installs pandas from `requirements.txt` during the build.
 
 ```sh
 docker build -t bike-etl .
 ```
 
-Run the sample (PowerShell, Bash or zsh):
+Run the included sample in PowerShell, Bash or zsh.
 
 ```sh
 docker run --rm -v "${PWD}/output:/app/output" bike-etl
 ```
 
-Open `output/monthly_rentals.csv` on the host. Compare it with `expected/monthly_rentals.csv`. Re-running replaces the output file. The sample is included in the image. Docker and access to the base image during the initial build are the only setup requirements.
+Open `output/monthly_rentals.csv` on the host. Compare it with `expected/monthly_rentals.csv`. Re-running replaces the output file.
 
-Run all five automated tests inside the image:
+Run the five automated tests in a separate container. They use Python assertions and write only to the container. A failed assertion stops the script with a nonzero exit code.
 
 ```sh
-docker run --rm bike-etl python -m unittest discover -s tests -v
+docker run --rm bike-etl python tests/test_pipeline.py
 ```
 
 ## Data processing

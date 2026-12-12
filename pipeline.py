@@ -1,17 +1,20 @@
 """Summarize daily Capital Bikeshare rentals by calendar month."""
 
-import csv
-from datetime import date
-from pathlib import Path
+import pandas as pd
 
 
 def extract(input_path):
     """Read the daily CSV, keeping the date and count as raw text."""
-    with open(input_path, newline="", encoding="utf-8-sig") as source:
-        reader = csv.DictReader(source)
-        if not {"dteday", "cnt"}.issubset(reader.fieldnames or []):
-            raise ValueError("The input CSV needs columns named dteday and cnt.")
-        return [{"dteday": row["dteday"], "cnt": row["cnt"]} for row in reader]
+    # Keep blanks and integer text unchanged until transform checks each row.
+    data = pd.read_csv(input_path, dtype=str, keep_default_na=False)
+    missing_columns = {"dteday", "cnt"} - set(data.columns)
+    if missing_columns:
+        raise ValueError("The input CSV needs columns named dteday and cnt.")
+
+    records = []
+    for day, count in zip(data["dteday"], data["cnt"]):
+        records.append({"dteday": day, "cnt": count})
+    return records
 
 
 def transform(records):
@@ -20,27 +23,28 @@ def transform(records):
     for row in records:
         day_text = (row["dteday"] or "").strip()
         count_text = (row["cnt"] or "").strip()
+        if len(day_text) != 10 or not count_text:
+            continue
         try:
-            day = date.fromisoformat(day_text)
+            day = pd.to_datetime(day_text, errors="raise")
             count = int(count_text)
         except ValueError:
             continue
-        if count < 0 or day.isoformat() != day_text:
+        # A parsed date must match the original YYYY-MM-DD spelling.
+        if count < 0 or str(day)[:10] != day_text:
             continue
-        month = day.isoformat()[:7]
+        month = day_text[:7]
         totals[month] = totals.get(month, 0) + count
     return totals
 
 
 def load(totals, output_path):
     """Write one row per month in chronological order."""
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with output_path.open("w", newline="", encoding="utf-8") as destination:
-        writer = csv.writer(destination)
-        writer.writerow(["year_month", "total_rentals"])
-        for month in sorted(totals):
-            writer.writerow([month, totals[month]])
+    rows = []
+    for month in sorted(totals):
+        rows.append([month, totals[month]])
+    result = pd.DataFrame(rows, columns=["year_month", "total_rentals"])
+    result.to_csv(output_path, index=False)
 
 
 def run_pipeline(input_path, output_path):
